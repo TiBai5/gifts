@@ -499,3 +499,20 @@ body:not(.player) #wm.wm-tr { right: calc(12px + var(--shift, 0px)); }
 .voice-map { display: grid; gap: 4px; padding: 12px 14px; margin: 4px 0 8px; border-radius: 14px; background: rgba(255,90,106,.08); border: 1px solid rgba(255,90,106,.22); font-size: 12px; color: var(--muted); }
 .voice-map b { color: var(--text); font-size: 13px; margin-bottom: 2px; }
 #photo-hud .edit { color: var(--accent); }
+
+/* 开场“代码告白” */
+.intro-code { position: fixed; z-index: 6; left: 18px; top: calc(58px + env(safe-area-inset-top)); margin: 0; max-width: min(440px, 46vw);
+  padding: 10px 14px 12px; border-radius: 12px; background: rgba(6, 8, 14, .42); border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); pointer-events: none;
+  font: 12.5px/1.75 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #d9d4e6; opacity: 0; transform: translateY(-6px); transition: opacity .6s, transform .6s; }
+.intro-code.in { opacity: 1; transform: none; }
+.intro-code.out { opacity: 0; transform: translateY(-6px); }
+.intro-code .ic-tab { font-size: 11px; color: #8c86a0; border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 4px; margin-bottom: 6px; letter-spacing: .05em; }
+.ic-line { white-space: pre-wrap; word-break: break-all; }
+.ic-line b { display: inline-block; width: 1.6em; color: #5e5a70; font-weight: 400; }
+.ic-line.typing span::after { content: ''; display: inline-block; width: 7px; height: 1.1em; margin-left: 1px; vertical-align: -2px; background: var(--accent); animation: icBlink .8s steps(1) infinite; }
+.ic-line i { font-style: normal; }
+.ic-line .k { color: #ff8fb1; } .ic-line .s { color: #ffd88a; } .ic-line .c { color: #7d7891; } .ic-line .f { color: #8fd3ff; }
+@keyframes icBlink { 50% { opacity: 0; } }
+@media (max-width: 640px) { .intro-code { font-size: 10px; left: 10px; max-width: 70vw; top: calc(48px + env(safe-area-inset-top)); padding: 8px 10px; } }
+#letter .msg.typing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: icBlink .8s steps(1) infinite; }
