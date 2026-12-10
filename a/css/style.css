@@ -458,7 +458,6 @@ body.previewing #photo-hud { display: none; }
 .voice-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,90,106,.15); color: #ff9aa6; font-size: 13px; }
 .photo-item .badges { position: absolute; left: 6px; top: 6px; display: flex; gap: 4px; }
 .photo-item .badges b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: rgba(0,0,0,.6); }
-.photo-item .edit { position: absolute; right: 6px; bottom: 40px; padding: 4px 10px; border-radius: 999px; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; cursor: pointer; }
 .note-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-top: 10px; background: rgba(255,255,255,.03); }
 .note-row textarea { width: 100%; min-height: 60px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); font: inherit; resize: vertical; }
 .note-row .pe-row { margin-top: 6px; }
@@ -493,3 +492,10 @@ body:not(.player) #wm.wm-tr { right: calc(12px + var(--shift, 0px)); }
 .pass-lock.ok { opacity: 0; transform: scale(1.08); }
 @keyframes pl-bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
 @keyframes pl-shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+.photo-item .pi-acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.photo-item .pi-acts button { border: 0; background: rgba(255,255,255,.04); color: var(--text); font-size: 11px; padding: 7px 2px; cursor: pointer; white-space: nowrap; }
+.photo-item .pi-acts button + button { border-left: 1px solid var(--line); }
+.photo-item .pi-acts button:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.voice-map { display: grid; gap: 4px; padding: 12px 14px; margin: 4px 0 8px; border-radius: 14px; background: rgba(255,90,106,.08); border: 1px solid rgba(255,90,106,.22); font-size: 12px; color: var(--muted); }
+.voice-map b { color: var(--text); font-size: 13px; margin-bottom: 2px; }
+#photo-hud .edit { color: var(--accent); }
