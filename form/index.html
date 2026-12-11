@@ -136,6 +136,8 @@ const S = Object.assign({
 let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }, 300); };
 const lv = () => LV[S.plan] ?? 1;
+// 珍藏款随便配语音；基础款、心意款买了「多加语音」也能配
+const voiceOK = () => lv() >= 2 || (parseInt(S.extraVoice) || 0) > 0;
 const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[1];
 
 // ---------- 小工具 ----------
@@ -224,7 +226,7 @@ const sec = (title, sub, ...kids) => h('section', {}, h('h2', {}, title, sub ? h
 // 套餐卡片
 const plansBox = h('div', { class: 'plans' }, ...PLANS.map(p => {
   const c = h('div', { class: 'plan' + (S.plan === p.k ? ' on' : ''), role: 'button' }, h('b', {}, p.name), h('span', {}, '¥' + p.price), h('small', {}, p.desc));
-  c.onclick = () => { S.plan = p.k; plansBox.querySelectorAll('.plan').forEach(x => x.classList.toggle('on', x === c)); save(); photoList.redraw(); notesList.redraw(); refresh(); };
+  c.onclick = () => { S.plan = p.k; plansBox.querySelectorAll('.plan').forEach(x => x.classList.toggle('on', x === c)); save(); photoList.redraw(); notesList.redraw(); voiceBox.hidden = !voiceOK(); refresh(); };
   return c;
 }));
 
@@ -233,11 +235,12 @@ const photoList = listEditor('photos', () => plan().photos, {
   body: (p) => [
     bind(p, 'cap', '照片下面的小字（不填不显示）'),
     lv() >= 1 ? bind(p, 'back', '背面写的一句话', { area: true, rows: 2 }) : h('div', { class: 'mini' }, '背面写字：心意款可以加'),
-    lv() >= 2 ? h('div', { class: 'row' }, bind(p, 'backPhoto', '背面第二张照片的文件名'), bind(p, 'voice', '配的语音文件名')) : h('div', { class: 'mini' }, '背面第二张照片、配语音：珍藏款可以加'),
+    lv() >= 2 ? bind(p, 'backPhoto', '背面第二张照片的文件名') : h('div', { class: 'mini' }, '背面第二张照片：珍藏款可以加'),
+    voiceOK() ? bind(p, 'voice', '点开这张照片时播放的语音文件名') : h('div', { class: 'mini' }, '配语音：珍藏款可以加，或在上面「加购」里多加语音'),
   ],
 }, '+ 添加一张照片', () => ({ cap: '', back: '', backPhoto: '', voice: '' }));
 
-const notesList = listEditor('notesList', 8, { title: i => `小信封 ${i + 1}`, body: n => [bind(n, 't', '信封里的一句话（不写就用内置的）', { area: true, rows: 2 }), lv() >= 2 ? bind(n, 'voice', '配的语音文件名（珍藏款）') : null] }, '+ 加一封', () => ({ t: '', voice: '' }));
+const notesList = listEditor('notesList', 8, { title: i => `小信封 ${i + 1}`, body: n => [bind(n, 't', '信封里的一句话（不写就用内置的）', { area: true, rows: 2 }), voiceOK() ? bind(n, 'voice', '拆开这封信时播放的语音文件名') : null] }, '+ 加一封', () => ({ t: '', voice: '' }));
 
 const quizList = listEditor('quizList', 10, {
   title: i => `第 ${i + 1} 题`,
@@ -248,6 +251,8 @@ const quizList = listEditor('quizList', 10, {
   },
 }, '+ 加一道题', () => ({ q: '', a: '', b: '', c: '', d: '', ans: '' }));
 
+const voiceBox = field('语音说明', text('voiceNote', '比如：树顶隐藏信配“1号语音”', { area: true, rows: 2 }), { hint: '照片的语音写在每张照片里，这里写其他地方要配的（树顶隐藏信、小信封）' });
+voiceBox.hidden = !voiceOK();
 F.append(
   sec('一、订单', null,
     field('套餐', plansBox, { req: true }),
@@ -255,7 +260,8 @@ F.append(
     field('加购', h('div', {},
       check('rush', '加急 2 小时（+15）'), h('div', { style: 'height:8px' }),
       check('second', '同款送第二个人（半价）'), h('div', { style: 'height:8px' }),
-      h('div', { class: 'row', style: 'align-items:center' }, h('span', { style: 'flex:2;font-size:14px' }, '多加语音（每段 +5）'), (() => { const i = text('extraVoice', '0', { type: 'number' }); i.min = 0; i.max = 20; i.inputMode = 'numeric'; return i; })()))),
+      h('div', { class: 'row', style: 'align-items:center' }, h('span', { style: 'flex:2;font-size:14px' }, '多加语音（每段 +5）'), (() => { const i = text('extraVoice', '0', { type: 'number' }); i.min = 0; i.max = 20; i.inputMode = 'numeric'; i.addEventListener('change', () => { photoList.redraw(); notesList.redraw(); voiceBox.hidden = !voiceOK(); }); return i; })()),
+      h('div', { class: 'mini', style: 'margin-top:6px' }, '可以配在：某张照片（点开时播放）、树顶隐藏信、某个小信封。买了以后在下面「照片」和「八、音乐和语音」里写配在哪'))),
     field('制作时间', h('div', { style: 'font-size:15px;line-height:1.6' }, '付款后 1~5 天内交付，我们会尽快做好')),
     field('你在哪个平台下单', h('div', {}, radio('platform', ['小红书', '抖音', '闲鱼', '微信']), h('div', { style: 'height:8px' }), text('contact', '你在这个平台的昵称', { max: 30 })), { req: true, key: 'contact', hint: '方便我们找到你发预览' }),
   ),
@@ -330,7 +336,7 @@ F.append(
   ),
   sec('八、音乐和语音', null,
     field('背景音乐', h('div', {}, radio('music', ['八音盒（默认）', '指定一首歌', '我自己唱的歌']), h('div', { class: 'sub hidden', 'data-sub': 'song' }, text('song', '歌名，或者你发来的音乐文件名')))),
-    field('语音说明', text('voiceNote', '比如：星星的隐藏信配“1号语音”', { area: true, rows: 2 }), { need: 2, hint: '每张照片的语音写在照片里，这里写其他地方要配的' }),
+    voiceBox,
     h('div', { class: 'tip', style: 'margin:0 0 14px' }, h('b', {}, '录音怎么发：'), '用手机自带的录音 App 录（iPhone 用“语音备忘录”，安卓用“录音机”），录完点“分享”，', h('b', {}, '当作文件'), '发给客服。不要发微信语音消息，那个存不下来。'),
   ),
   sec('九、其他想说的', null, field('其他要求', text('other', '比如想要的感觉、不想出现的东西', { area: true, rows: 4 }))),
@@ -403,7 +409,7 @@ function build() {
   out.push('', selfP ? '五、照片（我自己放）' : `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
   if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）');
   if (!selfP) S.photos.forEach((ph, i) => {
-    const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, L >= 2 && ph.voice && `语音 ${ph.voice}`].filter(Boolean);
+    const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, voiceOK() && ph.voice && `语音 ${ph.voice}`].filter(Boolean);
     out.push(`  ${i + 1}. ${parts.join('，') || '（无）'}`);
   });
   if (L >= 1) {
@@ -430,7 +436,7 @@ function build() {
   }
   out.push('', '八、音乐和语音');
   line('背景音乐', S.music === '指定一首歌' ? `指定：${S.song}` : S.music, '八音盒');
-  if (L >= 2) block('语音说明', S.voiceNote);
+  if (voiceOK()) block('语音说明', S.voiceNote);
   out.push('', '九、其他');
   block('其他要求', S.other);
   if (!S.other.trim()) out.push('无');
