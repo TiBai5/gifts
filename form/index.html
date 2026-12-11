@@ -259,7 +259,7 @@ F.append(
     field('交付方式', radio('delivery', ['在线链接', '离线文件', '两个都要（+5）'], { must: true }), { req: true, hint: '在线链接：微信里点开就能看，保存 3 个月；离线文件：发 .html 文件，可以一直保存（想长期留着建议选它）' }),
     field('加购', h('div', {},
       check('rush', '加急 2 小时（+15）'), h('div', { style: 'height:8px' }),
-      check('second', '同款送第二个人（半价）'), h('div', { style: 'height:8px' }),
+      check('second', '同款送第二个人（基础款 +5 / 心意款 +10 / 珍藏款 +25）'), h('div', { style: 'height:8px' }),
       h('div', { class: 'row', style: 'align-items:center' }, h('span', { style: 'flex:2;font-size:14px' }, '多加语音（每段 +5）'), (() => { const i = text('extraVoice', '0', { type: 'number' }); i.min = 0; i.max = 20; i.inputMode = 'numeric'; i.addEventListener('change', () => { photoList.redraw(); notesList.redraw(); voiceBox.hidden = !voiceOK(); }); return i; })()),
       h('div', { class: 'mini', style: 'margin-top:6px' }, '可以配在：某张照片（点开时播放）、树顶隐藏信、某个小信封。买了以后在下面「照片」和「八、音乐和语音」里写配在哪'))),
     field('制作时间', h('div', { style: 'font-size:15px;line-height:1.6' }, '付款后 1~5 天内交付，我们会尽快做好')),
@@ -369,7 +369,7 @@ function refresh() {
   if (S.delivery === '两个都要（+5）') { t += 5; extra.push('链接+文件'); }
   if (S.rush) { t += 15; extra.push('加急'); }
   const v = Math.max(0, Math.min(20, parseInt(S.extraVoice) || 0)); if (v) { t += v * 5; extra.push(`语音×${v}`); }
-  if (S.second) { t += p.price / 2; extra.push('送第二人'); }
+  if (S.second) { t += { basic: 5, sweet: 10, forever: 25 }[p.k] || 10; extra.push('送第二人'); }
   document.getElementById('total').textContent = '¥' + (Math.round(t * 10) / 10);
   document.getElementById('sumText').textContent = [p.name, ...extra].join(' + ') + ' · 以实际拍下为准';
 }
