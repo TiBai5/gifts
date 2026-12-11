@@ -110,9 +110,9 @@
 <script>
 'use strict';
 const PLANS = [
-  { k: 'basic', name: '基础款', price: 9.9, photos: 6, desc: '名字、照片、一封信' },
-  { k: 'sweet', name: '心意款', price: 19.9, photos: 20, desc: '照片背面、彩蛋、纪念日' },
-  { k: 'forever', name: '珍藏款', price: 49.9, photos: 40, desc: '语音、唱歌、全部彩蛋' },
+  { k: 'basic', name: '基础款', price: 9.9, photos: 6, desc: '照片、一封信、5 种彩蛋' },
+  { k: 'sweet', name: '心意款', price: 19.9, photos: 20, desc: '照片背面、纪念日、全部彩蛋' },
+  { k: 'forever', name: '珍藏款', price: 49.9, photos: 40, desc: '语音、唱歌、背面藏照片' },
 ];
 const THEMES = [["经典红绿",["#2fd16a","#e3262f","#ffc93c","#ffd75e"]],["香槟金",["#ffd27a","#ffcc33","#fff1c1","#fff0a8"]],["冰雪蓝",["#8fdcff","#ffffff","#9ad7ff","#e9f8ff"]],["樱花粉",["#ffc0da","#ff3d7f","#fff0f6","#ffe1ef"]],["极光",["#7a5cff","#7a5cff","#19e6b0","#c4fff2"]],["午夜紫金",["#b48cff","#ffd36b","#b48cff","#ffd36b"]],["酒红丝绒",["#ff5c7a","#ffd36b","#ff6b81","#ffd36b"]],["薄荷奶油",["#a6f5d6","#ff8fa3","#fff6dc","#fff3c4"]],["星空银",["#eef3fb","#ffffff","#aeb8c8","#ffffff"]],["落日橙",["#ffb347","#ff5e3a","#ffd36b","#ffc46b"]],["深海",["#46eee6","#46eee6","#ffffff","#c8fbff"]],["黑金",["#8a7338","#e0b23c","#f6dc8f","#ffd36b"]],["糖果彩虹",["#59d2ff","#ffe066","#7cff9b","#fff2a8"]]];
 const TONES = ['恋人', '兄弟', '姐妹·闺蜜', '同学', '家人', '通用'];
@@ -323,16 +323,16 @@ F.append(
     ])), { need: 1 }),
   ),
   sec('七、彩蛋', '不写的就用内置的',
-    field('⭐ 树顶隐藏信', h('div', {}, ...yes('star', text('starText', '点星星弹出的一句话', { area: true, rows: 2 }))), { need: 1, hint: '点树顶的星星，炸开烟花弹出一封信' }),
-    field('✉️ 树上的小信封', h('div', {}, ...yes('notes', notesList)), { need: 1, hint: '最多 8 封' }),
-    field('🎋 抽签', h('div', {}, ...yes('fortune', text('fortuneText', '想自己写签文就一行一句', { area: true, rows: 3 }))), { need: 1, hint: '摇签筒抽一支新年签' }),
-    field('🏮 许愿灯', h('div', {}, ...yes('wish', text('wishText', '放飞后显示的回复', { max: 40 }))), { need: 1 }),
-    field('💬 飘字祝福', h('div', {}, ...yes('words', text('wordsText', '屏幕两边飘的话，一行一句', { area: true, rows: 3 }))), { need: 1 }),
-    field('🪙 刮刮乐', h('div', {}, ...yes('scratch', [text('scratchPrize', '刮开的奖品，比如：一起去看海'), h('div', { style: 'height:8px' }), text('scratchImg', '想藏一张图片？写图片的文件名')])), { need: 2 }),
-    field('🎟️ 兑换券', h('div', {}, ...yes('coupon', [text('couponTitle', '券本名字，比如：恋爱兑换券', { max: 12 }), h('div', { style: 'height:8px' }), text('couponText', '每张券一行，比如：抱抱券', { area: true, rows: 4 })])), { need: 2 }),
-    field('💯 默契问答', h('div', {}, ...yes('quiz', [check('quizGate', '答对才能拆礼物'), h('div', { style: 'height:8px' }), text('quizReward', '全部答对的奖励'), h('div', { style: 'height:10px' }), quizList])), { need: 2, hint: '最多 10 题，每题 2～4 个选项' }),
-    field('🎁 3D 礼物雨', radio('rain', ['要', '不要']), { need: 2, hint: 'ta 摇一摇手机，天上掉 3D 礼物' }),
-    field('⏰ 定时开启', h('div', {}, ...yes('unlock', [h('div', { class: 'lb', style: 'font-size:13px;margin-bottom:6px' }, '到这个时间才能拆开'), h('div', { class: 'row' }, text('unlockDate', '', { type: 'date' }), text('unlockTime', '', { type: 'time' }))])), { need: 2, hint: '时间没到只能看到倒计时' }),
+    field('⭐ 树顶隐藏信', h('div', {}, ...yes('star', text('starText', '点星星弹出的一句话', { area: true, rows: 2 }))), { hint: '点树顶的星星，炸开烟花弹出一封信' }),
+    field('✉️ 树上的小信封', h('div', {}, ...yes('notes', notesList)), { hint: '最多 8 封' }),
+    field('🎋 抽签', h('div', {}, ...yes('fortune', text('fortuneText', '想自己写签文就一行一句', { area: true, rows: 3 }))), { hint: '摇签筒抽一支新年签' }),
+    field('🏮 许愿灯', h('div', {}, ...yes('wish', text('wishText', '放飞后显示的回复', { max: 40 })))),
+    field('💬 飘字祝福', h('div', {}, ...yes('words', text('wordsText', '屏幕两边飘的话，一行一句', { area: true, rows: 3 })))),
+    field('🪙 刮刮乐', h('div', {}, ...yes('scratch', [text('scratchPrize', '刮开的奖品，比如：一起去看海'), h('div', { style: 'height:8px' }), text('scratchImg', '想藏一张图片？写图片的文件名')])), { need: 1 }),
+    field('🎟️ 兑换券', h('div', {}, ...yes('coupon', [text('couponTitle', '券本名字，比如：恋爱兑换券', { max: 12 }), h('div', { style: 'height:8px' }), text('couponText', '每张券一行，比如：抱抱券', { area: true, rows: 4 })])), { need: 1 }),
+    field('💯 默契问答', h('div', {}, ...yes('quiz', [check('quizGate', '答对才能拆礼物'), h('div', { style: 'height:8px' }), text('quizReward', '全部答对的奖励'), h('div', { style: 'height:10px' }), quizList])), { need: 1, hint: '最多 10 题，每题 2～4 个选项' }),
+    field('🎁 3D 礼物雨', radio('rain', ['要', '不要']), { need: 1, hint: 'ta 摇一摇手机，天上掉 3D 礼物' }),
+    field('⏰ 定时开启', h('div', {}, ...yes('unlock', [h('div', { class: 'lb', style: 'font-size:13px;margin-bottom:6px' }, '到这个时间才能拆开'), h('div', { class: 'row' }, text('unlockDate', '', { type: 'date' }), text('unlockTime', '', { type: 'time' }))])), { need: 1, hint: '时间没到只能看到倒计时' }),
   ),
   sec('八、音乐和语音', null,
     field('背景音乐', h('div', {}, radio('music', ['八音盒（默认）', '指定一首歌', '我自己唱的歌']), h('div', { class: 'sub hidden', 'data-sub': 'song' }, text('song', '歌名，或者你发来的音乐文件名')))),
@@ -420,19 +420,19 @@ function build() {
       line('显示方式', S.counterMode, '默认');
     } else out.push(S.counter === '不要' ? '不要' : '默认（不加）');
     out.push('', '七、彩蛋');
-    egg('树顶隐藏信', 'star', 1, () => block('  内容', S.starText));
-    egg('小信封', 'notes', 1, () => S.notesList.forEach((n, i) => out.push(`  ${i + 1}. ${(n.t || '（内置）').replace(/\n/g, ' / ')}${n.voice ? '，语音 ' + n.voice : ''}`)));
-    egg('抽签', 'fortune', 1, () => block('  签文', S.fortuneText));
-    egg('许愿灯', 'wish', 1, () => line('  回复', S.wishText));
-    egg('飘字祝福', 'words', 1, () => block('  飘的话', S.wordsText));
-    egg('刮刮乐', 'scratch', 2, () => { line('  奖品', S.scratchPrize); line('  图片', S.scratchImg); });
-    egg('兑换券', 'coupon', 2, () => { line('  券本名字', S.couponTitle); block('  券', S.couponText); });
-    egg('默契问答', 'quiz', 2, () => {
+    egg('树顶隐藏信', 'star', 0, () => block('  内容', S.starText));
+    egg('小信封', 'notes', 0, () => S.notesList.forEach((n, i) => out.push(`  ${i + 1}. ${(n.t || '（内置）').replace(/\n/g, ' / ')}${n.voice ? '，语音 ' + n.voice : ''}`)));
+    egg('抽签', 'fortune', 0, () => block('  签文', S.fortuneText));
+    egg('许愿灯', 'wish', 0, () => line('  回复', S.wishText));
+    egg('飘字祝福', 'words', 0, () => block('  飘的话', S.wordsText));
+    egg('刮刮乐', 'scratch', 1, () => { line('  奖品', S.scratchPrize); line('  图片', S.scratchImg); });
+    egg('兑换券', 'coupon', 1, () => { line('  券本名字', S.couponTitle); block('  券', S.couponText); });
+    egg('默契问答', 'quiz', 1, () => {
       out.push('  答对才能拆礼物：' + (S.quizGate ? '是' : '否')); line('  奖励', S.quizReward);
       S.quizList.forEach((q, i) => out.push(`  ${i + 1}. ${q.q}  A.${q.a} B.${q.b}${q.c ? ' C.' + q.c : ''}${q.d ? ' D.' + q.d : ''}  答案：${q.ans || '?'}`));
     });
-    egg('3D 礼物雨', 'rain', 2);
-    egg('定时开启', 'unlock', 2, () => line('  时间', [S.unlockDate, S.unlockTime].filter(Boolean).join(' ')));
+    egg('3D 礼物雨', 'rain', 1);
+    egg('定时开启', 'unlock', 1, () => line('  时间', [S.unlockDate, S.unlockTime].filter(Boolean).join(' ')));
   }
   out.push('', '八、音乐和语音');
   line('背景音乐', S.music === '指定一首歌' ? `指定：${S.song}` : S.music, '八音盒');
