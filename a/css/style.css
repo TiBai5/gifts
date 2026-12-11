@@ -311,7 +311,7 @@ body.previewing #dock, body.previewing #cam { opacity: 0; pointer-events: none; 
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgba(0,0,0,.4);
   transform: translate(-50%, 20px) scale(.92); opacity: 0; pointer-events: none; transition: .45s cubic-bezier(.3,1.5,.5,1); }
 #photo-hud.on { transform: translate(-50%, 0) scale(1); opacity: 1; pointer-events: auto; }
-#photo-hud button { display: flex; align-items: center; gap: 6px; height: 40px; min-width: 40px; justify-content: center; padding: 0 10px;
+#photo-hud button { display: flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; height: 40px; min-width: 40px; justify-content: center; padding: 0 10px;
   border: 0; border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; font-size: 13px; transition: .2s; }
 #photo-hud button:hover { background: rgba(255,255,255,.08); }
 #photo-hud button[hidden] { display: none; }
