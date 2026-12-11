@@ -39,6 +39,17 @@
   .chip { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); padding: 8px 13px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .chip.on { border-color: var(--gold); background: rgba(255,217,138,.16); color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
   .chip i { display: inline-flex; gap: 2px; }
+  .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pics.small { grid-template-columns: repeat(5, 1fr); }
+  .pics.wide { grid-template-columns: 1fr; }
+  .pic { padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; color: var(--text); font: inherit; cursor: pointer; display: flex; flex-direction: column; position: relative; }
+  .pic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #120c16; }
+  .pics.small .pic img { aspect-ratio: 1; }
+  .pics.wide .pic img { aspect-ratio: 39 / 17; }
+  .pic span { font-size: 12px; padding: 5px 4px 6px; text-align: center; background: rgba(255,255,255,.05); line-height: 1.3; }
+  .pic.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+  .pic.on span { color: #4a1010; background: var(--gold); font-weight: 600; }
+  .pic.on::after { content: '✓'; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #4a1010; font-size: 14px; font-weight: 700; display: grid; place-items: center; }
   .chip i b { width: 9px; height: 9px; border-radius: 50%; display: block; }
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .plan { border: 1px solid var(--line); border-radius: 16px; padding: 12px 6px 10px; text-align: center; background: rgba(255,255,255,.03); cursor: pointer; position: relative; }
@@ -110,7 +121,7 @@ const LV = { basic: 0, sweet: 1, forever: 2 };
 
 // ---------- 状态 ----------
 const S = Object.assign({
-  plan: 'sweet', delivery: '在线链接', rush: false, second: false, extraVoice: 0, dueDate: '', dueTime: '', contact: '',
+  plan: 'sweet', delivery: '在线链接', rush: false, second: false, extraVoice: 0, dueDate: '', platform: '', contact: '',
   toName: '', fromName: '', tone: '', funny: '', pass: '', passHint: '', passOk: false,
   theme: '', themePool: [], tree: '', topper: '', intro: '', shape: '', shapeText: '', giftShape: '', giftPattern: '', giftColor: '', frame: '',
   title: '', subtitle: '', letterStyle: '', letterTitle: '', message: '',
@@ -166,6 +177,18 @@ const multi = (key, opts, max) => {
     };
     box.append(b);
   }
+  return box;
+};
+// 带预览图的单选：每个选项一张图，点图选中，再点一次取消
+const pics = (key, list, img, o = {}) => {
+  const box = h('div', { class: 'pics' + (o.wide ? ' wide' : '') + (o.small ? ' small' : ''), 'data-k': key });
+  list.forEach((v, i) => {
+    const label = Array.isArray(v) ? v[0] : v;
+    const c = h('button', { type: 'button', class: 'pic' + (S[key] === label ? ' on' : '') },
+      h('img', { src: `img/${img}-${i}.jpg`, alt: label, loading: 'lazy' }), h('span', {}, label));
+    c.onclick = () => { S[key] = S[key] === label ? '' : label; box.querySelectorAll('.pic').forEach(x => x.classList.toggle('on', x === c && S[key] === label)); save(); refresh(); };
+    box.append(c);
+  });
   return box;
 };
 const dots = cs => h('i', {}, ...cs.map(c => { const b = h('b'); b.style.background = c; return b; }));
@@ -232,8 +255,8 @@ F.append(
       check('rush', '加急 2 小时（+15）'), h('div', { style: 'height:8px' }),
       check('second', '同款送第二个人（半价）'), h('div', { style: 'height:8px' }),
       h('div', { class: 'row', style: 'align-items:center' }, h('span', { style: 'flex:2;font-size:14px' }, '多加语音（每段 +5）'), (() => { const i = text('extraVoice', '0', { type: 'number' }); i.min = 0; i.max = 20; i.inputMode = 'numeric'; return i; })()))),
-    field('希望什么时候收到', h('div', { class: 'row' }, text('dueDate', '', { type: 'date' }), text('dueTime', '', { type: 'time' }))),
-    field('你的联系方式', text('contact', '微信号 / 小红书 / 抖音昵称，方便发预览'), { req: true, key: 'contact' }),
+    field('希望哪天收到', text('dueDate', '', { type: 'date' }), { hint: '不选就是尽快做好' }),
+    field('你在哪个平台下单', h('div', {}, radio('platform', ['小红书', '抖音', '闲鱼', '微信']), h('div', { style: 'height:8px' }), text('contact', '你在这个平台的昵称', { max: 30 })), { req: true, key: 'contact', hint: '方便我们找到你发预览' }),
   ),
   sec('二、收礼人和口令', '必填',
     field('收礼人称呼', text('toName', '比如：小红、宝贝、老爸', { max: 20 }), { req: true, key: 'toName', hint: '会写在礼物盒和信上' }),
@@ -245,19 +268,19 @@ F.append(
     h('div', { 'data-key': 'passOk', class: 'f' }, check('passOk', '我已经记牢口令。我知道口令忘了，谁都打不开，也无法找回')),
   ),
   sec('三、外观', '不选就按默认',
-    field('主题配色', radio('theme', THEMES)),
+    field('主题配色', pics('theme', THEMES.map(t => t[0]), 'theme')),
     field('让对方可以换的颜色', h('div', {}, h('div', { class: 'mini', 'data-show': 'poolNote' }, '再选 2 个，加上面选的一共 3 个'), multi('themePool', THEMES, 2)), { need: 1, key: 'themePool' }),
-    field('树的样子', radio('tree', ['立体松树（有树枝松针）', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'])),
-    field('树顶装饰', radio('topper', ['星星', '闪星', '爱心', '雪花', '月亮', '皇冠', '铃铛', '蝴蝶结', '钻石'])),
-    field('开场动画', radio('intro', ['星河流转', '星落生长', '倒计时烟花', '爱心告白', '光轨织树（带代码告白）', '烟花成树', '光带攀升', '银河漩涡', '星云聚合'])),
-    field('散开的形状', h('div', {}, radio('shape', ['星云', '银河', '爱心', '星星', '雪花', '烟花球', '星环', '文字']), h('div', { class: 'sub hidden', 'data-sub': 'shapeText' }, text('shapeText', '拼成什么字？8 个字以内，比如 LOVE、对方名字', { max: 8 })))),
-    field('礼物盒', h('div', {}, radio('giftShape', ['方盒', '高盒', '扁盒']), h('div', { style: 'height:8px' }), radio('giftPattern', ['星星', '波点', '条纹', '雪花', '素色']), h('div', { style: 'height:8px' }), text('giftColor', '颜色，比如：红盒金丝带、粉盒白丝带'))),
-    field('照片相框', radio('frame', ['拍立得', '金色画框', '无边框']), { hint: '都保持照片原比例' }),
+    field('树的样子', pics('tree', ['立体松树', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'], 'tree')),
+    field('树顶装饰', pics('topper', ['星星', '闪星', '爱心', '雪花', '月亮', '皇冠', '铃铛', '蝴蝶结', '钻石'], 'topper', { small: true })),
+    field('开场动画', pics('intro', ['星河流转', '星落生长', '倒计时烟花', '爱心告白', '光轨织树（带代码告白）', '烟花成树', '光带攀升', '银河漩涡', '星云聚合'], 'intro', { wide: true }), { hint: '每张是开场动画的三个瞬间，从左到右' }),
+    field('散开的形状', h('div', {}, pics('shape', ['星云', '银河', '爱心', '星星', '雪花', '烟花球', '星环', '文字'], 'shape'), h('div', { class: 'sub hidden', 'data-sub': 'shapeText' }, text('shapeText', '拼成什么字？8 个字以内，比如 LOVE、对方名字', { max: 8 })))),
+    field('礼物盒', h('div', {}, h('div', { class: 'mini', style: 'margin:0 0 6px' }, '形状'), pics('giftShape', ['方盒', '高盒', '扁盒'], 'giftshape'), h('div', { class: 'mini', style: 'margin:10px 0 6px' }, '包装纸花纹'), pics('giftPattern', ['星星', '波点', '条纹', '雪花', '素色'], 'giftpat'), h('div', { style: 'height:8px' }), text('giftColor', '颜色，比如：红盒金丝带、粉盒白丝带'))),
+    field('照片相框', pics('frame', ['拍立得', '金色画框', '无边框'], 'frame'), { hint: '都保持照片原比例' }),
   ),
   sec('四、文字和信', null,
     field('大标题', text('title', '默认 Merry Christmas', { max: 30 })),
     field('副标题', text('subtitle', '默认：愿你被温柔与星光环绕', { max: 30 })),
-    field('信的样子', radio('letterStyle', ['信封拆开', '直接信纸', '只有文字（一个字一个字打出来）'])),
+    field('信的样子', pics('letterStyle', ['信封拆开', '直接信纸', '只有文字'], 'letter'), { hint: '“只有文字”是字一个一个打在树旁边' }),
     field('信的标题', text('letterTitle', '默认：圣诞快乐', { max: 20 })),
     field('信的正文', text('message', '想对 ta 说的话，写多少都可以', { area: true, rows: 7 })),
   ),
@@ -337,8 +360,9 @@ function build() {
   line('交付方式', S.delivery);
   const add = [S.rush && '加急 2 小时', S.second && '同款送第二个人', (+S.extraVoice > 0) && `多加语音 ${+S.extraVoice} 段`].filter(Boolean).join('、');
   line('加购', add, '无');
-  line('希望收到', [S.dueDate, S.dueTime].filter(Boolean).join(' '), '尽快');
-  line('联系方式', S.contact);
+  line('希望收到', S.dueDate, '尽快');
+  line('下单平台', S.platform);
+  line('昵称', S.contact);
   line('预计金额', document.getElementById('total').textContent);
   out.push('', '二、收礼人和口令');
   line('收礼人', S.toName); line('送礼人', S.fromName); line('送给谁', S.tone);
@@ -396,7 +420,8 @@ function validate() {
   document.querySelectorAll('.err-field').forEach(e => e.classList.remove('err-field'));
   const errs = [];
   const need = (k, msg, ok) => { if (!(ok ?? String(S[k] || '').trim())) { errs.push(msg); const el = document.querySelector(`[data-key=${k}]`); el && el.classList.add('err-field'); } };
-  need('contact', '联系方式没填', !!S.contact.trim());
+  need('contact', '下单平台没选', !!S.platform);
+  need('contact', '昵称没填', !!S.contact.trim());
   need('toName', '收礼人称呼没填'); need('fromName', '送礼人署名没填'); need('tone', '“送给谁”没选');
   need('pass', '收礼人口令没填'); need('passHint', '口令提示没填');
   need('passOk', '还没勾选“我已经记牢口令”', !!S.passOk);
