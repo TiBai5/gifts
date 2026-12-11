@@ -110,7 +110,7 @@
 <script>
 'use strict';
 const PLANS = [
-  { k: 'basic', name: '基础款', price: 9.9, photos: 6, desc: '照片、一封信、5 种彩蛋' },
+  { k: 'basic', name: '基础款', price: 9.9, photos: 6, desc: '照片、信、纪念日、5 种彩蛋' },
   { k: 'sweet', name: '心意款', price: 19.9, photos: 20, desc: '照片背面、纪念日、全部彩蛋' },
   { k: 'forever', name: '珍藏款', price: 49.9, photos: 40, desc: '语音、唱歌、背面藏照片' },
 ];
@@ -320,7 +320,7 @@ F.append(
       h('div', { class: 'row' }, text('counterDate', '', { type: 'date' }), text('counterTime', '', { type: 'time' })),
       h('div', { class: 'lb', style: 'font-size:13px;margin:12px 0 6px' }, '显示方式'),
       radio('counterMode', ['只显示天数', '天数 + 时分秒', '几年几个月几天']),
-    ])), { need: 1 }),
+    ]))),
   ),
   sec('七、彩蛋', '不写的就用内置的',
     field('⭐ 树顶隐藏信', h('div', {}, ...yes('star', text('starText', '点星星弹出的一句话', { area: true, rows: 2 }))), { hint: '点树顶的星星，炸开烟花弹出一封信' }),
@@ -412,7 +412,7 @@ function build() {
     const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, voiceOK() && ph.voice && `语音 ${ph.voice}`].filter(Boolean);
     out.push(`  ${i + 1}. ${parts.join('，') || '（无）'}`);
   });
-  if (L >= 1) {
+  {
     out.push('', '六、纪念日');
     if (S.counter === '要') {
       line('文字', S.counterText === '自己写' ? S.counterCustom : S.counterText, '默认');
