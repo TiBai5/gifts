@@ -839,3 +839,6 @@ body.ui-hidden #order-pill, body.previewing #order-pill { display: none; }
 .od-item:has(input:checked) span { opacity: .45; text-decoration: line-through; }
 .od-raw { margin-top: 12px; font-size: 12px; color: var(--muted); }
 .od-raw pre { white-space: pre-wrap; font-size: 11px; line-height: 1.5; max-height: 260px; overflow: auto; background: rgba(0,0,0,.25); padding: 10px; border-radius: 10px; }
+#hand-cursor::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+#hand-cursor.swipe::after { animation: hcSwipe .6s ease-out; }
+@keyframes hcSwipe { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(3.2); } }
