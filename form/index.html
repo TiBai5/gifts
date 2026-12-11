@@ -270,7 +270,8 @@ F.append(
   sec('三、外观', '不选就按默认',
     field('主题配色', pics('theme', THEMES.map(t => t[0]), 'theme')),
     field('让对方可以换的颜色', h('div', {}, h('div', { class: 'mini', 'data-show': 'poolNote' }, '再选 2 个，加上面选的一共 3 个'), multi('themePool', THEMES, 2)), { need: 1, key: 'themePool' }),
-    field('树的样子', pics('tree', ['立体松树', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'], 'tree')),
+    field('树的样子', pics('tree', ['立体松树', '长针松', '垂枝雪松', '冬青红果', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'], 'tree')),
+    field('环绕丝带', pics('ribbon', ['流动光带', '缎带', '金珠串', '彩灯串', '金箔彩条', '不要'], 'ribbon')),
     field('树顶装饰', pics('topper', ['星星', '闪星', '爱心', '雪花', '月亮', '皇冠', '铃铛', '蝴蝶结', '钻石'], 'topper', { small: true })),
     field('开场动画', pics('intro', ['星河流转', '星落生长', '倒计时烟花', '爱心告白', '光轨织树（带代码告白）', '烟花成树', '光带攀升', '银河漩涡', '星云聚合'], 'intro', { wide: true }), { hint: '每张是开场动画的三个瞬间，从左到右' }),
     field('散开的形状', h('div', {}, pics('shape', ['星云', '银河', '爱心', '星星', '雪花', '烟花球', '星环', '文字'], 'shape'), h('div', { class: 'sub hidden', 'data-sub': 'shapeText' }, text('shapeText', '拼成什么字？8 个字以内，比如 LOVE、对方名字', { max: 8 })))),
@@ -382,7 +383,7 @@ function build() {
   line('主题', S.theme, '默认');
   if (L === 1) line('可换的颜色', S.themePool.join('、'), '无');
   if (L >= 2) out.push('可换的颜色：全部 13 个');
-  line('树', S.tree, '默认'); line('树顶', S.topper, '默认'); line('开场', S.intro, '默认');
+  line('树', S.tree, '默认'); line('丝带', S.ribbon, '默认'); line('树顶', S.topper, '默认'); line('开场', S.intro, '默认');
   line('散开形状', S.shape === '文字' ? `文字「${S.shapeText}」` : S.shape, '默认');
   line('礼物盒', [S.giftShape, S.giftPattern, S.giftColor].filter(Boolean).join(' / '), '默认');
   line('相框', S.frame, '默认');
