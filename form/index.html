@@ -256,7 +256,7 @@ F.append(
       check('rush', '加急 2 小时（+15）'), h('div', { style: 'height:8px' }),
       check('second', '同款送第二个人（半价）'), h('div', { style: 'height:8px' }),
       h('div', { class: 'row', style: 'align-items:center' }, h('span', { style: 'flex:2;font-size:14px' }, '多加语音（每段 +5）'), (() => { const i = text('extraVoice', '0', { type: 'number' }); i.min = 0; i.max = 20; i.inputMode = 'numeric'; return i; })()))),
-    field('希望哪天收到', text('dueDate', '', { type: 'date' }), { hint: '不选就是尽快做好' }),
+    field('制作时间', h('div', { style: 'font-size:15px;line-height:1.6' }, '付款后 1~5 天内交付，我们会尽快做好')),
     field('你在哪个平台下单', h('div', {}, radio('platform', ['小红书', '抖音', '闲鱼', '微信']), h('div', { style: 'height:8px' }), text('contact', '你在这个平台的昵称', { max: 30 })), { req: true, key: 'contact', hint: '方便我们找到你发预览' }),
   ),
   sec('二、收礼人和口令', '必填',
@@ -380,7 +380,6 @@ function build() {
   line('交付方式', S.delivery);
   const add = [S.rush && '加急 2 小时', S.second && '同款送第二个人', (+S.extraVoice > 0) && `多加语音 ${+S.extraVoice} 段`].filter(Boolean).join('、');
   line('加购', add, '无');
-  line('希望收到', S.dueDate, '尽快');
   line('下单平台', S.platform);
   line('昵称', S.contact);
   line('预计金额', document.getElementById('total').textContent);
