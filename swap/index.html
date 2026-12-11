@@ -67,6 +67,24 @@ textarea { resize: vertical; }
 .shake { animation: shake .35s; }
 @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+  .tabs button { flex: 1; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: inherit; padding: 8px 0; border-radius: 999px; font-size: 14px; }
+  .tabs button.on { background: #e9c46a; color: #1a1408; border-color: #e9c46a; font-weight: 600; }
+  .sec-title { margin: 16px 0 4px; font-size: 12px; color: #9aa3b5; letter-spacing: .15em; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .ctl label { font-size: 14px; }
+  .ctl .val { font-size: 12px; color: #9aa3b5; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #e9c46a; }
+  .switch { position: relative; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .switch span { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,.15); transition: .25s; }
+  .switch span::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: .25s; }
+  .switch input:checked + span { background: #e9c46a; }
+  .switch input:checked + span::after { transform: translateX(18px); }
+  .map-row { display: grid; grid-template-columns: 28px 70px 1fr; align-items: center; gap: 8px; padding: 6px 0; }
+  .map-row .emo { font-size: 20px; }
+  .map-row select { padding: 8px; border-radius: 10px; background: rgba(255,255,255,.06); color: inherit; border: 1px solid rgba(255,255,255,.14); }
+  .map-row select option { background: #151a26; }
 </style>
 </head>
 <body>
@@ -120,7 +138,14 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <div id="list"></div>
     </section>
     <section>
-      <h2>④ 口令</h2>
+      <h2>④ 样式 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
+      <p class="muted" style="margin:0 0 10px">手势、特效、树的高矮胖瘦和装饰，都可以按你的喜好调。</p>
+      <div class="tabs" id="tuneTabs"></div>
+      <div id="tuneBody"></div>
+      <button class="btn ghost" id="tuneReset" type="button" style="width:100%;margin-top:10px">恢复成原来的样式</button>
+    </section>
+    <section>
+      <h2>⑤ 口令</h2>
       <p class="muted" style="margin-top:0">建议换一个<b>只有你和 ta 知道</b>的新口令，这样卖家也打不开。不换就留空，用原来的口令。</p>
       <input id="newPass" type="text" placeholder="新口令（不换就留空）" autocomplete="off">
       <div id="newPassMore" class="hidden">
@@ -130,7 +155,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       </div>
     </section>
     <section>
-      <h2>⑤ 生成</h2>
+      <h2>⑥ 生成</h2>
       <p class="muted" id="outTip" style="margin:0"></p>
     </section>
   </div>
@@ -158,6 +183,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=b39d3fe5"></script>
+<script type="module" src="swap.js?v=85870cde"></script>
 </body>
 </html>

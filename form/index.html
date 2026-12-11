@@ -17,6 +17,7 @@
   header p { margin: 0; color: var(--muted); font-size: 13px; }
   .tip { margin: 6px 0 18px; padding: 12px 14px; border-radius: 14px; background: rgba(255,217,138,.08); border: 1px solid rgba(255,217,138,.25); font-size: 13px; color: #e8dccb; }
   .tip b { color: var(--gold); }
+  .tip.adj ul { margin: 6px 0 6px 18px; padding: 0; } .tip.adj li { margin: 3px 0; }
   section { margin: 14px 0; padding: 16px 14px 6px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
   section > h2 { margin: 0 0 12px; font-size: 17px; color: var(--gold); letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
   section > h2 small { font-size: 12px; color: var(--muted); letter-spacing: 0; font-weight: 400; }
@@ -268,6 +269,15 @@ F.append(
     h('div', { 'data-key': 'passOk', class: 'f' }, check('passOk', '我已经记牢口令。我知道口令忘了，谁都打不开，也无法找回')),
   ),
   sec('三、外观', '不选就按默认',
+    h('div', { class: 'tip adj' },
+      h('b', {}, '这一页选的都定下来就不能再改了'), '：主题配色、树的样子、环绕丝带、树顶装饰、开场动画、散开的形状、礼物盒、相框。请选好再提交。',
+      h('div', { style: 'height:8px' }),
+      h('b', {}, '收到礼物后还能自己调的只有这些'), '（每份礼物都有，在礼物里点「调节」）：',
+      h('ul', {},
+        h('li', {}, h('b', {}, '手势'), '：灵敏度、每个手势做什么（珍藏款手势版才有）'),
+        h('li', {}, h('b', {}, '特效'), '：光效（辉光、闪烁、粒子大小、自动旋转）、氛围（雪花、星空、极光）、散开范围、变形速度')),
+      h('div', { 'data-show': 'adjSelf' }, h('b', {}, '自己放照片的'), '（心意款、珍藏款），在换照片工具里除了上面这些，还能调', h('b', {}, '树型'), '：高、宽、粒子数量、层数、装饰数量、装饰大小、礼物盒比例。'),
+      h('div', { class: 'mini', style: 'margin-top:6px' }, '除此之外的特效和树型选项都不能调。')),
     field('主题配色', pics('theme', THEMES.map(t => t[0]), 'theme')),
     field('让对方可以换的颜色', h('div', {}, h('div', { class: 'mini', 'data-show': 'poolNote' }, '再选 2 个，加上面选的一共 3 个'), multi('themePool', THEMES, 2)), { need: 1, key: 'themePool' }),
     field('树的样子', pics('tree', ['立体松树', '长针松', '垂枝雪松', '冬青红果', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'], 'tree')),
@@ -288,7 +298,7 @@ F.append(
   sec('五、照片', null,
     field('照片怎么给', h('div', {},
       radio('photoWay', ['发给客服', '我自己放（私密照片）']),
-      h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片、写背面的话，照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
+      h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片、写背面的话，还能调手势、特效和树型（高、宽、粒子数量、层数、装饰数量和大小、礼物盒比例），照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
       { need: 1, hint: '心意款、珍藏款可以自己放，适合不想发给别人的私密照片' }),
     h('div', { 'data-show': 'photoBox' },
     h('div', { class: 'mini', id: 'photoNote' }),
