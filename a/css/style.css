@@ -812,3 +812,4 @@ body.ui-hidden #ui-restore { display: grid; }
 .qz-gift span::before { content: '🎁'; display: block; font-size: 44px; margin-bottom: 6px; animation: tlFloat 2s ease-in-out infinite; }
 .qz-gift.open img { filter: none; transform: none; }
 .qz-gift.open span { opacity: 0; }
+.theme-chip.cur { opacity: .75; cursor: default; }
