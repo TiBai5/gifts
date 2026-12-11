@@ -814,3 +814,28 @@ body.ui-hidden #ui-restore { display: grid; }
 .qz-gift.open span { opacity: 0; }
 .theme-chip.cur { opacity: .75; cursor: default; }
 .hint.warn { color: #ffb4a0; background: rgba(255,120,90,.1); border-radius: 10px; padding: 8px 10px; }
+
+/* 订单（只在编辑器里） */
+#order-pill { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 40; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,211,107,.45); background: rgba(20,12,24,.72); color: #ffe3a3; font: 12px/1.4 system-ui, sans-serif; backdrop-filter: blur(8px); cursor: pointer; }
+body.ui-hidden #order-pill, body.previewing #order-pill { display: none; }
+.order-paste { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); font: 13px/1.5 inherit; resize: vertical; outline: none; }
+.order-paste:focus { border-color: rgba(255,211,107,.6); }
+.od-card { border: 1px solid rgba(255,211,107,.35); border-radius: 14px; padding: 12px 14px; margin-top: 8px; background: rgba(255,211,107,.06); }
+.od-card.soft { border-color: var(--line); background: rgba(255,255,255,.03); }
+.od-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.od-head strong { font-size: 16px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.od-head em { font-style: normal; color: #ffd36b; font-weight: 600; }
+.od-plat { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #ff4d6d; color: #fff; flex-shrink: 0; }
+.od-row { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; padding: 3px 0; }
+.od-row b { flex: 0 0 64px; color: var(--muted); font-weight: 400; }
+.od-row span { flex: 1; min-width: 0; word-break: break-all; white-space: pre-wrap; }
+.od-row.hot span { color: #ffb4a0; }
+.od-warn { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,120,90,.1); color: #ffb4a0; font-size: 13px; line-height: 1.6; }
+.od-todo { display: flex; flex-direction: column; gap: 6px; }
+.od-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); cursor: pointer; }
+.od-item input { margin-top: 3px; flex-shrink: 0; accent-color: #ffd36b; }
+.od-item small { display: block; color: var(--muted); font-size: 11px; white-space: pre-wrap; }
+.od-item:has(input:checked) span { opacity: .45; text-decoration: line-through; }
+.od-raw { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.od-raw pre { white-space: pre-wrap; font-size: 11px; line-height: 1.5; max-height: 260px; overflow: auto; background: rgba(0,0,0,.25); padding: 10px; border-radius: 10px; }
