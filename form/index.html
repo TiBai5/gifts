@@ -125,7 +125,7 @@ const S = Object.assign({
   toName: '', fromName: '', tone: '', funny: '', pass: '', passHint: '', passOk: false,
   theme: '', themePool: [], tree: '', topper: '', intro: '', shape: '', shapeText: '', giftShape: '', giftPattern: '', giftColor: '', frame: '',
   title: '', subtitle: '', letterStyle: '', letterTitle: '', message: '',
-  photos: [],
+  photos: [], photoWay: '',
   counter: '', counterText: '', counterCustom: '', counterDate: '', counterTime: '', counterMode: '',
   star: '', starText: '', notes: '', notesList: [], fortune: '', fortuneText: '', wish: '', wishText: '', words: '', wordsText: '',
   scratch: '', scratchPrize: '', scratchImg: '', coupon: '', couponTitle: '', couponText: '', quiz: '', quizGate: false, quizReward: '', quizList: [],
@@ -250,7 +250,7 @@ const quizList = listEditor('quizList', 10, {
 F.append(
   sec('一、订单', null,
     field('套餐', plansBox, { req: true }),
-    field('交付方式', radio('delivery', ['在线链接', '离线文件', '两个都要（+5）'], { must: true }), { req: true, hint: '在线链接：微信里点开就能看，保存 1 年；离线文件：发 .html 文件，可以一直保存' }),
+    field('交付方式', radio('delivery', ['在线链接', '离线文件', '两个都要（+5）'], { must: true }), { req: true, hint: '在线链接：微信里点开就能看，保存 3 个月；离线文件：发 .html 文件，可以一直保存（想长期留着建议选它）' }),
     field('加购', h('div', {},
       check('rush', '加急 2 小时（+15）'), h('div', { style: 'height:8px' }),
       check('second', '同款送第二个人（半价）'), h('div', { style: 'height:8px' }),
@@ -285,9 +285,14 @@ F.append(
     field('信的正文', text('message', '想对 ta 说的话，写多少都可以', { area: true, rows: 7 })),
   ),
   sec('五、照片', null,
+    field('照片怎么给', h('div', {},
+      radio('photoWay', ['发给客服', '我自己放（私密照片）']),
+      h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片、写背面的话，照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
+      { need: 1, hint: '心意款、珍藏款可以自己放，适合不想发给别人的私密照片' }),
+    h('div', { 'data-show': 'photoBox' },
     h('div', { class: 'mini', id: 'photoNote' }),
     photoList,
-    h('div', { class: 'tip', style: 'margin-top:0' }, '照片请用 ', h('b', {}, '“文件”发送原图'), '，按顺序把文件名改成 1、2、3…，方便对上。'),
+    h('div', { class: 'tip', style: 'margin-top:0' }, '照片请用 ', h('b', {}, '“文件”发送原图'), '，按顺序把文件名改成 1、2、3…，方便对上。')),
   ),
   sec('六、纪念日', null,
     field('要不要', h('div', {}, ...yes('counter', [
@@ -333,6 +338,10 @@ function refresh() {
   const pn = document.querySelector('[data-show=poolNote]');
   pn.textContent = L >= 2 ? '珍藏款默认全部 13 个都能换，不用选' : '再选 2 个，加上上面选的一共 3 个';
   document.querySelector('[data-k=themePool]').classList.toggle('hidden', L >= 2);
+  // 自己放照片
+  const self = L >= 1 && S.photoWay.startsWith('我自己放');
+  document.querySelector('[data-show=selfNote]').classList.toggle('hidden', !self);
+  document.querySelector('[data-show=photoBox]').classList.toggle('hidden', self);
   // 照片上限
   const p = plan();
   if (S.photos.length > p.photos) { S.photos.length = p.photos; photoList.redraw(); }
@@ -380,8 +389,10 @@ function build() {
   out.push('', '四、文字和信');
   line('大标题', S.title, '默认'); line('副标题', S.subtitle, '默认'); line('信的样子', S.letterStyle, '默认'); line('信的标题', S.letterTitle, '默认');
   block('信的正文', S.message);
-  out.push('', `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
-  S.photos.forEach((ph, i) => {
+  const selfP = L >= 1 && S.photoWay.startsWith('我自己放');
+  out.push('', selfP ? '五、照片（我自己放）' : `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
+  if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）');
+  if (!selfP) S.photos.forEach((ph, i) => {
     const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, L >= 2 && ph.voice && `语音 ${ph.voice}`].filter(Boolean);
     out.push(`  ${i + 1}. ${parts.join('，') || '（无）'}`);
   });
