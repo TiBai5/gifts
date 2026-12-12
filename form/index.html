@@ -53,6 +53,9 @@
   .pic.on::after { content: '✓'; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #4a1010; font-size: 14px; font-weight: 700; display: grid; place-items: center; }
   .chip i b { width: 9px; height: 9px; border-radius: 50%; display: block; }
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .crow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.03); }
+  .crow input[type=color] { width: 44px; height: 30px; border: 0; padding: 0; background: none; border-radius: 8px; }
   .plan { border: 1px solid var(--line); border-radius: 16px; padding: 12px 6px 10px; text-align: center; background: rgba(255,255,255,.03); cursor: pointer; position: relative; }
   .plan b { display: block; font-size: 15px; }
   .plan span { display: block; color: var(--gold); font-family: Georgia, serif; font-size: 22px; margin: 2px 0; }
@@ -124,7 +127,7 @@ const LV = { basic: 0, sweet: 1, forever: 2 };
 const S = Object.assign({
   plan: 'sweet', delivery: '在线链接', rush: false, second: false, extraVoice: 0, dueDate: '', platform: '', contact: '',
   toName: '', fromName: '', tone: '', funny: '', pass: '', passHint: '', passOk: false,
-  theme: '', themePool: [], flower: '', tree: '', topper: '', intro: '', shape: '', shapeText: '', giftShape: '', giftPattern: '', giftColor: '', frame: '',
+  theme: '', themePool: [], customColor: '', colors: [], flower: '', tree: '', topper: '', intro: '', shape: '', shapeText: '', giftShape: '', giftPattern: '', giftColor: '', frame: '',
   title: '', subtitle: '', letterStyle: '', letterTitle: '', message: '',
   photos: [], photoWay: '',
   counter: '', counterText: '', counterCustom: '', counterDate: '', counterTime: '', counterMode: '',
@@ -192,6 +195,25 @@ const pics = (key, list, img, o = {}) => {
     c.onclick = () => { S[key] = S[key] === label ? '' : label; box.querySelectorAll('.pic').forEach(x => x.classList.toggle('on', x === c && S[key] === label)); save(); refresh(); };
     box.append(c);
   });
+  return box;
+};
+// 自己搭配颜色：10 个部位，和编辑器「主题」页的颜色一一对应
+const THEME_FULL = {"经典红绿":["#0b6b34","#2fd16a","#fff1c2","#ffd36b","#e3262f","#ffc93c","#f4f4f4","#ffd75e","#04070d","#ffe3a1"],"香槟金":["#8a5a12","#ffd27a","#fff6e0","#fff3cf","#ffcc33","#fff1c1","#c9c9c9","#fff0a8","#080502","#ffe9b8"],"冰雪蓝":["#1f5fd0","#8fdcff","#ffffff","#d4f2ff","#ffffff","#9ad7ff","#c3b5ff","#e9f8ff","#02050d","#dff4ff"],"樱花粉":["#e0457f","#ffc0da","#fff5fa","#ffe3ef","#ff3d7f","#fff0f6","#ffd36b","#ffe1ef","#0d0308","#ffd6e7"],"极光":["#0fbf92","#7a5cff","#d0fff3","#ff8bd9","#7a5cff","#19e6b0","#ffffff","#c4fff2","#020711","#c9fff0"],"午夜紫金":["#4a22b8","#b48cff","#ffe7a6","#ffd36b","#ffd36b","#b48cff","#ffffff","#ffd36b","#05020d","#ffe2a0"],"酒红丝绒":["#6e0f24","#ff5c7a","#ffe8d6","#ffd36b","#ffd36b","#ff6b81","#fff4e6","#ffd36b","#0a0205","#ffd9c2"],"薄荷奶油":["#0f8a6e","#a6f5d6","#fffbe8","#fff1c9","#ff8fa3","#fff6dc","#7fe0c0","#fff3c4","#020907","#d8fff0"],"星空银":["#6a7486","#eef3fb","#ffffff","#cfd8e6","#ffffff","#aeb8c8","#8ec9ff","#ffffff","#03050a","#eef3ff"],"落日橙":["#b8430f","#ffb347","#fff0d6","#ff7a59","#ff5e3a","#ffd36b","#fff1e0","#ffc46b","#0b0402","#ffd9b0"],"深海":["#06708e","#46eee6","#e6fffd","#7fd9ff","#46eee6","#ffffff","#3a86ff","#c8fbff","#010509","#cffaff"],"黑金":["#2a2418","#8a7338","#ffe3a1","#e0b23c","#e0b23c","#f6dc8f","#fff4d6","#ffd36b","#030303","#f3d27a"],"糖果彩虹":["#ff4f9a","#59d2ff","#fffde8","#ffe066","#ffe066","#7cff9b","#b388ff","#fff2a8","#07030a","#ffe6f6"]};
+const COLOR_PARTS = ['树叶·深色', '树叶·亮色', '闪光点', '丝带和光环', '装饰 1', '装饰 2', '装饰 3', '树顶装饰', '背景', '文字颜色'];
+const fillColors = () => { S.colors = (THEME_FULL[S.theme] || THEME_FULL['经典红绿']).slice(); save(); };
+const colorGrid = () => {
+  const box = h('div', { class: 'cgrid' });
+  const draw = () => {
+    if (S.colors.length !== COLOR_PARTS.length) fillColors();
+    box.innerHTML = '';
+    COLOR_PARTS.forEach((lab, i) => {
+      const inp = h('input', { type: 'color' }); inp.value = S.colors[i];
+      inp.oninput = () => { S.colors[i] = inp.value; save(); };
+      box.append(h('label', { class: 'crow' }, h('span', {}, lab), inp));
+    });
+    box.append(h('button', { type: 'button', class: 'chip', style: 'margin-top:6px;grid-column:1/-1;justify-self:start', onclick: () => { fillColors(); draw(); } }, '按上面选的主题重新填一遍'));
+  };
+  draw(); box.redraw = draw; window.__cgrid = box;
   return box;
 };
 const dots = cs => h('i', {}, ...cs.map(c => { const b = h('b'); b.style.background = c; return b; }));
@@ -282,9 +304,10 @@ F.append(
       h('ul', {},
         h('li', {}, h('b', {}, '手势'), '：灵敏度、每个手势做什么（珍藏款手势版才有）'),
         h('li', {}, h('b', {}, '特效'), '：光效（辉光、闪烁、粒子大小、自动旋转）、氛围（雪花、星空、极光）、散开范围、变形速度')),
-      h('div', { 'data-show': 'adjSelf' }, h('b', {}, '自己放照片的'), '（心意款、珍藏款），在换照片工具里除了上面这些，还能调', h('b', {}, '树型'), '：高、宽、粒子数量、层数、装饰数量、装饰大小、礼物盒比例。'),
+      h('div', { 'data-show': 'adjSelf' }, h('b', {}, '自己放照片的'), '，在换照片工具里除了上面这些，还能调', h('b', {}, '树型'), '：高、宽、粒子数量、层数、装饰数量、装饰大小、礼物盒比例。'),
       h('div', { class: 'mini', style: 'margin-top:6px' }, '除此之外的特效和树型选项都不能调。')),
     field('主题配色', pics('theme', THEMES.map(t => t[0]), 'theme')),
+    field('自己搭配颜色', h('div', {}, ...yes('customColor', colorGrid())), { hint: '不想用现成的主题，可以自己挑每一部分的颜色；先选一个接近的主题再微调最方便' }),
     field('让对方可以换的颜色', h('div', {}, h('div', { class: 'mini', 'data-show': 'poolNote' }, '再选 2 个，加上面选的一共 3 个'), multi('themePool', THEMES, 2)), { need: 1, key: 'themePool' }),
     field('树的样子', pics('tree', ['立体松树', '长针松', '垂枝雪松', '冬青红果', '低多边形', '粒子圆锥', '粒子层叠', '粒子圆润', '粒子修长', '螺旋光带'], 'tree')),
     field('环绕丝带', pics('ribbon', ['流动光带', '缎带', '金珠串', '彩灯串', '金箔彩条', '不要'], 'ribbon')),
@@ -305,8 +328,8 @@ F.append(
   sec('五、照片', null,
     field('照片怎么给', h('div', {},
       radio('photoWay', ['发给客服', '我自己放（私密照片）']),
-      h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片、写背面的话，还能调手势、特效和树型（高、宽、粒子数量、层数、装饰数量和大小、礼物盒比例），照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
-      { need: 1, hint: '心意款、珍藏款可以自己放，适合不想发给别人的私密照片' }),
+      h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片（数量按套餐：基础款 6 张、心意款 20 张、珍藏款 40 张）、写照片的小字和背面的话，还能调手势、特效和树型（高、宽、粒子数量、层数、装饰数量和大小、礼物盒比例），照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
+      { hint: '每个套餐都可以自己放，只按套餐限制张数，适合不想发给别人的私密照片' }),
     h('div', { 'data-show': 'photoBox' },
     h('div', { class: 'mini', id: 'photoNote' }),
     photoList,
@@ -344,8 +367,10 @@ F.append(
 );
 
 // ---------- 联动 ----------
+let lastTheme = S.theme;
 function refresh() {
   const L = lv();
+  if (S.theme !== lastTheme) { lastTheme = S.theme; fillColors(); window.__cgrid && window.__cgrid.redraw(); }
   document.querySelectorAll('.f[data-need]').forEach(f => f.classList.toggle('locked', L < +f.dataset.need));
   document.querySelectorAll('[data-sub]').forEach(s => {
     const k = s.dataset.sub;
@@ -357,7 +382,7 @@ function refresh() {
   pn.textContent = L >= 2 ? '珍藏款默认全部 13 个都能换，不用选' : '再选 2 个，加上上面选的一共 3 个';
   document.querySelector('[data-k=themePool]').classList.toggle('hidden', L >= 2);
   // 自己放照片
-  const self = L >= 1 && S.photoWay.startsWith('我自己放');
+  const self = S.photoWay.startsWith('我自己放');
   document.querySelector('[data-show=selfNote]').classList.toggle('hidden', !self);
   document.querySelector('[data-show=photoBox]').classList.toggle('hidden', self);
   // 照片上限
@@ -397,6 +422,7 @@ function build() {
   out.push('已确认记牢口令：' + (S.passOk ? '是' : '否'));
   out.push('', '三、外观');
   line('主题', S.theme, '默认');
+  if (S.customColor === '要') { if (S.colors.length !== COLOR_PARTS.length) fillColors(); out.push('自己搭配颜色：要'); COLOR_PARTS.forEach((lab, i) => out.push(`配色·${lab}：${S.colors[i]}`)); }
   if (L === 1) line('可换的颜色', S.themePool.join('、'), '无');
   if (L >= 2) out.push('可换的颜色：全部 13 个');
   line('树', S.tree, '默认'); line('丝带', S.ribbon, '默认'); line('树上的花', S.flower, '不要'); line('树顶', S.topper, '默认'); line('开场', S.intro, '默认');
@@ -406,7 +432,7 @@ function build() {
   out.push('', '四、文字和信');
   line('大标题', S.title, '默认'); line('副标题', S.subtitle, '默认'); line('信的样子', S.letterStyle, '默认'); line('信的标题', S.letterTitle, '默认');
   block('信的正文', S.message);
-  const selfP = L >= 1 && S.photoWay.startsWith('我自己放');
+  const selfP = S.photoWay.startsWith('我自己放');
   out.push('', selfP ? '五、照片（我自己放）' : `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
   if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）');
   if (!selfP) S.photos.forEach((ph, i) => {

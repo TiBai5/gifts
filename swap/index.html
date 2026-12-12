@@ -89,7 +89,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 </head>
 <body>
 <div class="wrap">
-  <header><div class="gift">🎁</div><h1>自己放照片</h1><p>心意款 · 珍藏款专用</p></header>
+  <header><div class="gift">🎁</div><h1>自己放照片</h1><p>把私密照片放进礼物，不用发给任何人</p></header>
   <div class="safe">🔒 照片只在你这台手机 / 电脑上处理，<b>不会上传到任何地方</b>。还可以换一个只有你知道的口令，这样连卖家也看不到你的照片。</div>
 
   <div class="step" id="s-open">
@@ -106,7 +106,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <h2>怎么用</h2>
       <ol>
         <li>打开礼物，输入口令</li>
-        <li>换照片、写背面的话（珍藏款还能放背面照片、配语音）</li>
+        <li>换照片、写照片下面的小字（心意款还能写背面的话，珍藏款还能放背面照片、配语音）</li>
         <li>建议换一个新口令，只有你和 ta 知道</li>
         <li>点「生成新礼物」：发文件的，直接得到新文件发给 ta；发链接的，得到一个更新包发给卖家，<b>链接不变</b></li>
       </ol>
@@ -125,8 +125,8 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 
   <div class="step hidden" id="s-no">
     <section>
-      <h2>这份礼物不能自己放照片</h2>
-      <p class="muted">只有心意款和珍藏款能自己放照片。想换照片的话，请把照片发给卖家；或者联系卖家把礼物升级。</p>
+      <h2>这份礼物没有打开“自己放照片”</h2>
+      <p class="muted">这份礼物导出时没有打开“自己放照片”。想换照片的话，请联系做礼物的人重新导出一份。</p>
       <button class="btn ghost" type="button" data-back>返回</button>
     </section>
   </div>
@@ -183,6 +183,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=f71274b5"></script>
+<script type="module" src="swap.js?v=60d28480"></script>
 </body>
 </html>
