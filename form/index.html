@@ -314,7 +314,7 @@ F.append(
     field('树上的花', pics('flower', ['樱花枝', '玫瑰', '百合'], 'flower'), { hint: '立体的花挂在树上，不选就不加' }),
     field('树顶装饰', pics('topper', ['星星', '闪星', '爱心', '雪花', '月亮', '皇冠', '铃铛', '蝴蝶结', '钻石'], 'topper', { small: true })),
     field('开场动画', pics('intro', ['星河流转', '星落生长', '倒计时烟花', '爱心告白', '光轨织树（带代码告白）', '烟花成树', '光带攀升', '银河漩涡', '星云聚合', '樱花漫天', '玫瑰花雨', '百合花开', '枫叶流转', '雪花纷飞'], 'intro', { wide: true }), { hint: '每张是开场动画的三个瞬间，从左到右' }),
-    field('散开的形状', h('div', {}, pics('shape', ['星云', '银河', '爱心', '星星', '雪花', '烟花球', '星环', '文字'], 'shape'), h('div', { class: 'sub hidden', 'data-sub': 'shapeText' }, text('shapeText', '拼成什么字？8 个字以内，比如 LOVE、对方名字', { max: 8 })))),
+    field('散开的形状', h('div', {}, pics('shape', ['星云', '银河', '爱心', '五角星', '雪花', '烟花球', '星环', '文字', '一朵玫瑰', '一片枫叶', '一朵百合', '一枝桃花', '一枝樱花', '一朵牡丹', '一朵荷花'], 'shape'), h('div', { class: 'sub hidden', 'data-sub': 'shapeText' }, text('shapeText', '拼成什么字？8 个字以内，比如 LOVE、对方名字', { max: 8 })))),
     field('礼物盒', h('div', {}, h('div', { class: 'mini', style: 'margin:0 0 6px' }, '形状'), pics('giftShape', ['方盒', '高盒', '扁盒'], 'giftshape'), h('div', { class: 'mini', style: 'margin:10px 0 6px' }, '包装纸花纹'), pics('giftPattern', ['星星', '波点', '条纹', '雪花', '素色'], 'giftpat'), h('div', { style: 'height:8px' }), text('giftColor', '颜色，比如：红盒金丝带、粉盒白丝带'))),
     field('照片相框', pics('frame', ['拍立得', '金色画框', '无边框'], 'frame'), { hint: '都保持照片原比例' }),
   ),
