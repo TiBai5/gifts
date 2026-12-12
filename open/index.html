@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>打开圣诞礼物 🎁</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#1b1440 0%,#07060f 60%);color:#eee;font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:440px;margin:0 auto;padding:48px 22px 40px;text-align:center}
+.ic{font-size:64px;line-height:1}
+h1{font-size:22px;margin:14px 0 6px;letter-spacing:.08em}
+.sub{opacity:.7;margin:0 0 28px}
+.pick{display:block;width:100%;padding:18px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd36b,#ff8a5c);color:#2a1300;font-size:18px;font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:0 10px 30px rgba(255,160,80,.35)}
+.pick:active{transform:scale(.98)}
+input{display:none}
+.drop{margin-top:14px;font-size:13px;opacity:.55}
+.msg{min-height:24px;margin:16px 0 0;color:#ffb27a}
+.steps{margin-top:34px;text-align:left;padding:18px 20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.04);font-size:14px}
+.steps h2{font-size:15px;margin:0 0 8px;color:#ffd36b}
+.steps ol{margin:0;padding-left:20px}
+.steps li{margin:4px 0}
+.note{margin-top:18px;font-size:12px;opacity:.5}
+body.over main{outline:2px dashed #ffd36b;outline-offset:-10px;border-radius:20px}
+</style>
+</head>
+<body>
+<main>
+  <div class="ic">🎁</div>
+  <h1>打开圣诞礼物</h1>
+  <p class="sub">选择朋友发给你的礼物文件（.html）</p>
+  <button class="pick" id="pick">选择礼物文件</button>
+  <input type="file" id="file">
+  <div class="drop">电脑上也可以把文件直接拖进这个页面</div>
+  <p class="msg" id="msg"></p>
+  <div class="steps">
+    <h2>iPhone 怎么找到文件</h2>
+    <ol>
+      <li>在微信里点开礼物文件，点右上角「···」</li>
+      <li>选「用其他应用打开」→「存储到“文件”」</li>
+      <li>回到这个页面，点上面的「选择礼物文件」，在「最近使用」里选它</li>
+    </ol>
+  </div>
+  <p class="note">文件只在你的手机里打开，不会上传到任何地方。</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const msg = t => { $('msg').textContent = t; };
+async function open(file) {
+  if (!file) return;
+  msg('正在打开…');
+  let html;
+  try { html = await file.text(); } catch (e) { msg('读取文件失败，请再试一次'); return; }
+  if (!/id="xmas-enc"/.test(html) || !/^\s*<!DOCTYPE html>/i.test(html)) {
+    msg('这不是圣诞礼物文件，请选朋友发给你的那个 .html 文件');
+    return;
+  }
+  document.open();
+  document.write(html);
+  document.close();
+}
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => open(e.target.files[0]);
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); });
+addEventListener('dragleave', () => document.body.classList.remove('over'));
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); open(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
