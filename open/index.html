@@ -53,7 +53,7 @@ async function open(file) {
   msg('正在打开…');
   let html;
   try { html = await file.text(); } catch (e) { msg('读取文件失败，请再试一次'); return; }
-  if (!/id="xmas-enc"/.test(html) || !/^\s*<!DOCTYPE html>/i.test(html)) {
+  if (!/id="(xmas-enc|sn-data)"/.test(html) || !/^\s*<!DOCTYPE html>/i.test(html)) {
     msg('这不是圣诞礼物文件，请选朋友发给你的那个 .html 文件');
     return;
   }
