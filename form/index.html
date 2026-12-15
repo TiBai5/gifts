@@ -106,7 +106,7 @@
 </div>
 
 <div class="bar"><div class="in">
-  <div class="sum">预计 <b id="total">¥19.9</b><br><span id="sumText">心意款</span></div>
+  <div class="sum">预计 <b id="total">¥13.14</b><br><span id="sumText">心意款</span></div>
   <button class="btn" id="gen" type="button">生成并复制</button>
 </div></div>
 
@@ -114,8 +114,8 @@
 'use strict';
 const PLANS = [
   { k: 'basic', name: '基础款', price: 5.2, photos: 6, desc: '照片、信、纪念日、5 种彩蛋' },
-  { k: 'sweet', name: '心意款', price: 19.9, photos: 20, desc: '照片背面、纪念日、全部彩蛋' },
-  { k: 'forever', name: '珍藏款', price: 49.9, photos: 40, desc: '语音、唱歌、背面藏照片' },
+  { k: 'sweet', name: '心意款', price: 13.14, photos: 20, desc: '照片背面、2 张照片配语音、全部彩蛋' },
+  { k: 'forever', name: '珍藏款', price: 28.88, photos: 40, desc: '5 张照片配语音、唱歌、背面藏照片' },
 ];
 const THEMES = [["经典红绿",["#2fd16a","#e3262f","#ffc93c","#ffd75e"]],["香槟金",["#ffd27a","#ffcc33","#fff1c1","#fff0a8"]],["冰雪蓝",["#8fdcff","#ffffff","#9ad7ff","#e9f8ff"]],["樱花粉",["#ffc0da","#ff3d7f","#fff0f6","#ffe1ef"]],["极光",["#7a5cff","#7a5cff","#19e6b0","#c4fff2"]],["午夜紫金",["#b48cff","#ffd36b","#b48cff","#ffd36b"]],["酒红丝绒",["#ff5c7a","#ffd36b","#ff6b81","#ffd36b"]],["薄荷奶油",["#a6f5d6","#ff8fa3","#fff6dc","#fff3c4"]],["星空银",["#eef3fb","#ffffff","#aeb8c8","#ffffff"]],["落日橙",["#ffb347","#ff5e3a","#ffd36b","#ffc46b"]],["深海",["#46eee6","#46eee6","#ffffff","#c8fbff"]],["黑金",["#8a7338","#e0b23c","#f6dc8f","#ffd36b"]],["糖果彩虹",["#59d2ff","#ffe066","#7cff9b","#fff2a8"]]];
 const TONES = ['恋人', '兄弟', '姐妹·闺蜜', '同学', '家人', '通用'];
@@ -139,9 +139,13 @@ const S = Object.assign({
 let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }, 300); };
 const lv = () => LV[S.plan] ?? 1;
-// 珍藏款随便配语音；基础款、心意款买了「多加语音」也能配
+// 树顶隐藏信、小信封：珍藏款随便配语音；基础款、心意款买了「多加语音」也能配
 const voiceOK = () => lv() >= 2 || (parseInt(S.extraVoice) || 0) > 0;
 const plan = () => PLANS.find(p => p.k === S.plan) || PLANS[1];
+// 照片配语音的张数：心意款 2 张、珍藏款 5 张，加购的语音每段再多 1 张
+const extraV = () => Math.max(0, Math.min(20, parseInt(S.extraVoice) || 0));
+const photoVoiceMax = () => ({ basic: 0, sweet: 2, forever: 5 }[S.plan] ?? 2) + extraV();
+const photoVoiceUsed = () => S.photos.filter(p => p.voice && p.voice.trim()).length;
 
 // ---------- 小工具 ----------
 const h = (tag, attrs = {}, ...kids) => {
@@ -247,7 +251,7 @@ const sec = (title, sub, ...kids) => h('section', {}, h('h2', {}, title, sub ? h
 
 // 套餐卡片
 const plansBox = h('div', { class: 'plans' }, ...PLANS.map(p => {
-  const c = h('div', { class: 'plan' + (S.plan === p.k ? ' on' : ''), role: 'button' }, h('b', {}, p.name), h('span', {}, '¥' + p.price), h('small', {}, p.desc));
+  const c = h('div', { class: 'plan' + (S.plan === p.k ? ' on' : ''), role: 'button' }, h('b', {}, p.name), h('span', {}, '¥' + p.price.toFixed(2)), h('small', {}, p.desc));
   c.onclick = () => { S.plan = p.k; plansBox.querySelectorAll('.plan').forEach(x => x.classList.toggle('on', x === c)); save(); photoList.redraw(); notesList.redraw(); voiceBox.hidden = !voiceOK(); refresh(); };
   return c;
 }));
@@ -258,7 +262,14 @@ const photoList = listEditor('photos', () => plan().photos, {
     bind(p, 'cap', '照片下面的小字（不填不显示）'),
     lv() >= 1 ? bind(p, 'back', '背面写的一句话', { area: true, rows: 2 }) : h('div', { class: 'mini' }, '背面写字：心意款可以加'),
     lv() >= 2 ? bind(p, 'backPhoto', '背面第二张照片的文件名') : h('div', { class: 'mini' }, '背面第二张照片：珍藏款可以加'),
-    voiceOK() ? bind(p, 'voice', '点开这张照片时播放的语音文件名') : h('div', { class: 'mini' }, '配语音：珍藏款可以加，或在上面「加购」里多加语音'),
+    (() => {
+      const max = photoVoiceMax();
+      if (!max) return h('div', { class: 'mini' }, '配语音：心意款可配 2 张、珍藏款可配 5 张，或在上面「加购」里多加语音');
+      if (!(p.voice && p.voice.trim()) && photoVoiceUsed() >= max) return h('div', { class: 'mini' }, `配语音：已配满 ${max} 张，想再配请在上面「加购」里多加语音`);
+      const i = bind(p, 'voice', `点开这张照片时播放的语音文件名（还能配 ${Math.max(0, max - photoVoiceUsed())} 张）`);
+      i.addEventListener('change', () => { photoList.redraw(); refresh(); });
+      return i;
+    })(),
   ],
 }, '+ 添加一张照片', () => ({ cap: '', back: '', backPhoto: '', voice: '' }));
 
@@ -389,7 +400,10 @@ function refresh() {
   // 照片上限
   const p = plan();
   if (S.photos.length > p.photos) { S.photos.length = p.photos; photoList.redraw(); }
-  document.getElementById('photoNote').textContent = `${p.name}最多 ${p.photos} 张，已填 ${S.photos.length} 张。不想写字可以不加，直接发照片也行。`;
+  // 换了套餐或少买了语音：超出的照片语音从后往前清掉
+  { let over = photoVoiceUsed() - photoVoiceMax(); for (let i = S.photos.length - 1; i >= 0 && over > 0; i--) if (S.photos[i].voice && S.photos[i].voice.trim()) { S.photos[i].voice = ''; over--; if (!over) photoList.redraw(); } }
+  const pvm = photoVoiceMax();
+  document.getElementById('photoNote').textContent = `${p.name}最多 ${p.photos} 张，已填 ${S.photos.length} 张${pvm ? `，其中最多 ${pvm} 张可以配语音（已配 ${photoVoiceUsed()} 张）` : ''}。不想写字可以不加，直接发照片也行。`;
   // 价格
   let t = p.price;
   const extra = [];
@@ -397,7 +411,7 @@ function refresh() {
   if (S.rush) { t += 15; extra.push('加急'); }
   const v = Math.max(0, Math.min(20, parseInt(S.extraVoice) || 0)); if (v) { t += v * 5; extra.push(`语音×${v}`); }
   if (S.second) { t += { basic: 5, sweet: 10, forever: 25 }[p.k] || 10; extra.push('送第二人'); }
-  document.getElementById('total').textContent = '¥' + (Math.round(t * 10) / 10);
+  document.getElementById('total').textContent = '¥' + t.toFixed(2);
   document.getElementById('sumText').textContent = [p.name, ...extra].join(' + ') + ' · 以实际拍下为准';
 }
 
@@ -437,7 +451,7 @@ function build() {
   out.push('', selfP ? '五、照片（我自己放）' : `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
   if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）');
   if (!selfP) S.photos.forEach((ph, i) => {
-    const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, voiceOK() && ph.voice && `语音 ${ph.voice}`].filter(Boolean);
+    const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, ph.voice && `语音 ${ph.voice}`].filter(Boolean);
     out.push(`  ${i + 1}. ${parts.join('，') || '（无）'}`);
   });
   {
