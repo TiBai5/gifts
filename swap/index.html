@@ -36,6 +36,10 @@ textarea { resize: vertical; }
 .or { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0; }
 .err { color: var(--red); font-size: 13px; min-height: 1em; margin-top: 8px; }
 .muted { color: var(--muted); font-size: 13px; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg3 button { padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); font: inherit; font-size: 13px; }
+.seg3 button.on { border-color: var(--gold); background: rgba(233,196,106,.14); color: var(--gold); }
+.cnt { float: right; font-size: 12px; color: var(--muted); }
 .lb { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
 .item { padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(0,0,0,.2); margin-bottom: 12px; }
 .top { display: flex; gap: 12px; margin-bottom: 10px; }
@@ -138,14 +142,19 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <div id="list"></div>
     </section>
     <section>
-      <h2>④ 样式 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
+      <h2>④ 写信 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
+      <p class="muted" style="margin:0 0 4px">拆开礼物后会弹出这封信，字一个一个写出来。ta 之后也能在底部「信」里随时再看。</p>
+      <div id="letterBox"></div>
+    </section>
+    <section>
+      <h2>⑤ 样式 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
       <p class="muted" style="margin:0 0 10px">手势、特效、树的高矮胖瘦和装饰，都可以按你的喜好调。</p>
       <div class="tabs" id="tuneTabs"></div>
       <div id="tuneBody"></div>
       <button class="btn ghost" id="tuneReset" type="button" style="width:100%;margin-top:10px">恢复成原来的样式</button>
     </section>
     <section>
-      <h2>⑤ 口令</h2>
+      <h2>⑥ 口令</h2>
       <p class="muted" style="margin-top:0">建议换一个<b>只有你和 ta 知道</b>的新口令，这样卖家也打不开。不换就留空，用原来的口令。</p>
       <input id="newPass" type="text" placeholder="新口令（不换就留空）" autocomplete="off">
       <div id="newPassMore" class="hidden">
@@ -155,7 +164,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       </div>
     </section>
     <section>
-      <h2>⑥ 生成</h2>
+      <h2>⑦ 生成</h2>
       <p class="muted" id="outTip" style="margin:0"></p>
     </section>
   </div>
@@ -183,6 +192,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=994d8e12"></script>
+<script type="module" src="swap.js?v=8ae1cbd9"></script>
 </body>
 </html>
