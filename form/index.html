@@ -340,6 +340,17 @@ F.append(
   sec('五、照片', null,
     field('照片怎么给', h('div', {},
       radio('photoWay', ['发给客服', '我自己放（私密照片）']),
+      h('div', { class: 'tip hidden', 'data-show': 'selfTips', style: 'margin:10px 0 0' },
+        h('b', {}, '自己放照片的注意事项'),
+        h('ul', { style: 'margin:6px 0 0;padding-left:18px;line-height:1.7' },
+          h('li', {}, '想让我们先把字写好的话，按位置在下面写（照片 1 = 1 号位置）。做好后礼物里会是「1 号、2 号…照片位」，字已经写在上面。'),
+          h('li', {}, '在换照片工具里点每一张的', h('b', {}, '「换一张」'), '放你的照片，字会留着；', h('b', {}, '不要删掉再添加'), '，删掉的话这张的字也没了。'),
+          h('li', {}, h('b', {}, '每个占位都要换掉'), '，漏换的话 ta 会看到一张「X 号照片位」，生成前工具也会提醒。'),
+          h('li', {}, '用 ↑ ↓ 调顺序，照片的字、背面、语音会跟着照片一起走。'),
+          h('li', {}, '直接从相册选原图就行，会自动压缩；竖图横图都保持原比例。张数按套餐算。'),
+          h('li', {}, '照片只在你自己手机上处理，不上传；生成的文件用口令加密，我们也看不到。'),
+          h('li', {}, '工具', h('b', {}, '不会自动保存'), '，建议一次弄完再点「生成新礼物」。'),
+          h('li', {}, '发链接的：工具会生成一个', h('b', {}, '更新包'), '，原样用「文件」发回给我们，更新后链接不变；发文件的：直接得到新文件发给 ta。'))),
       h('div', { class: 'mini hidden', 'data-show': 'selfNote', style: 'margin-top:8px' }, '做好后，我们会把礼物和一个「换照片工具」发给你。你自己打开放照片（数量按套餐：基础款 6 张、心意款 20 张、珍藏款 40 张）、写照片的小字和背面的话、自己写信，还能调手势、特效和树型（高、宽、粒子数量、层数、装饰数量和大小、礼物盒比例），照片只在你手机上处理，不经过我们；还可以换一个只有你知道的口令，我们也看不到。下面的照片说明不用填。')),
       { hint: '每个套餐都可以自己放，只按套餐限制张数，适合不想发给别人的私密照片' }),
     h('div', { 'data-show': 'photoBox' },
@@ -396,6 +407,7 @@ function refresh() {
   // 自己放照片
   const self = S.photoWay.startsWith('我自己放');
   document.querySelector('[data-show=selfNote]').classList.toggle('hidden', !self);
+  document.querySelector('[data-show=selfTips]').classList.toggle('hidden', !self);
   // 自己放照片也可以先把每个位置的字交给我们写好，照片到时候在工具里按位置换进去
   const tip = document.getElementById('photoTip'); tip.innerHTML = '';
   if (self) tip.append('照片你自己放。', h('b', {}, '想让我们先把字写好'), '的话，按位置在上面添加（照片 1 = 1 号位置），只写字就行；不写的话你在换照片工具里自己写。');
