@@ -40,6 +40,9 @@ textarea { resize: vertical; }
 .seg3 button { padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); font: inherit; font-size: 13px; }
 .seg3 button.on { border-color: var(--gold); background: rgba(233,196,106,.14); color: var(--gold); }
 .cnt { float: right; font-size: 12px; color: var(--muted); }
+.notes { margin: 0 0 14px; padding: 10px 14px; border: 1px solid rgba(233,196,106,.35); border-radius: 12px; background: rgba(233,196,106,.07); font-size: 13px; line-height: 1.7; }
+.notes summary { cursor: pointer; color: var(--gold); font-weight: 600; }
+.notes ul { margin: 6px 0 0; padding-left: 18px; } .notes li { margin: 4px 0; }
 .lb { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
 .item { padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(0,0,0,.2); margin-bottom: 12px; }
 .top { display: flex; gap: 12px; margin-bottom: 10px; }
@@ -110,7 +113,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <h2>怎么用</h2>
       <ol>
         <li>打开礼物，输入口令</li>
-        <li>换照片、写照片下面的小字（心意款还能写背面的话，珍藏款还能放背面照片、配语音）</li>
+        <li>换照片、写照片下面的小字（心意款还能写背面的话，珍藏款还能放背面照片、配语音），还能自己写信</li>
         <li>建议换一个新口令，只有你和 ta 知道</li>
         <li>点「生成新礼物」：发文件的，直接得到新文件发给 ta；发链接的，得到一个更新包发给卖家，<b>链接不变</b></li>
       </ol>
@@ -139,6 +142,18 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
     <section>
       <h2>③ 放照片 <span class="muted" id="count" style="font-weight:400"></span></h2>
       <p class="muted" style="margin:0 0 12px"><span class="planTag" id="planName"></span><span id="toName"></span> · <span id="planDesc"></span></p>
+      <details class="notes" open>
+        <summary>放照片前看一下 👀</summary>
+        <ul>
+          <li><b>看到「1 号、2 号…照片位」的</b>：是卖家按你给的字先写好的位置。点这一张的<b>「换一张」</b>放你的照片，字会留着；<b>不要删掉再添加</b>，删掉的话这张的字也没了。</li>
+          <li><b>每个占位都要换掉</b>，漏换的话 ta 会看到一张「X 号照片位」。生成前会提醒你还有几张没换。</li>
+          <li><b>顺序</b>：用 ↑ ↓ 调整，照片的字、背面、语音会跟着照片一起走。</li>
+          <li><b>选原图</b>：从相册选就行，不用自己压缩，这里会自动处理。截图也可以；竖图横图都行，挂在树上保持原比例。</li>
+          <li><b>张数</b>：按套餐算，到上限就加不了了。照片越多，生成的文件越大。</li>
+          <li><b>照片只在你手机上处理</b>，不会上传；生成的文件用口令加密，卖家也看不到。</li>
+          <li>没弄完想先停下：这个页面<b>不会自动保存</b>，关掉就要重来，建议一次弄完再点「生成新礼物」。</li>
+        </ul>
+      </details>
       <div id="list"></div>
     </section>
     <section>
@@ -192,6 +207,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=8ae1cbd9"></script>
+<script type="module" src="swap.js?v=ef6f78a6"></script>
 </body>
 </html>
