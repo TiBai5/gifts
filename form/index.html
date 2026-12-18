@@ -345,7 +345,7 @@ F.append(
     h('div', { 'data-show': 'photoBox' },
     h('div', { class: 'mini', id: 'photoNote' }),
     photoList,
-    h('div', { class: 'tip', style: 'margin-top:0' }, '照片请用 ', h('b', {}, '“文件”发送原图'), '，按顺序把文件名改成 1、2、3…，方便对上。')),
+    h('div', { class: 'tip', style: 'margin-top:0', id: 'photoTip' })),
   ),
   sec('六、纪念日', null,
     field('要不要', h('div', {}, ...yes('counter', [
@@ -396,7 +396,10 @@ function refresh() {
   // 自己放照片
   const self = S.photoWay.startsWith('我自己放');
   document.querySelector('[data-show=selfNote]').classList.toggle('hidden', !self);
-  document.querySelector('[data-show=photoBox]').classList.toggle('hidden', self);
+  // 自己放照片也可以先把每个位置的字交给我们写好，照片到时候在工具里按位置换进去
+  const tip = document.getElementById('photoTip'); tip.innerHTML = '';
+  if (self) tip.append('照片你自己放。', h('b', {}, '想让我们先把字写好'), '的话，按位置在上面添加（照片 1 = 1 号位置），只写字就行；不写的话你在换照片工具里自己写。');
+  else tip.append('照片请用 ', h('b', {}, '“文件”发送原图'), '，按顺序把文件名改成 1、2、3…，方便对上。');
   // 照片上限
   const p = plan();
   if (S.photos.length > p.photos) { S.photos.length = p.photos; photoList.redraw(); }
@@ -449,8 +452,8 @@ function build() {
   block('信的正文', S.message);
   const selfP = S.photoWay.startsWith('我自己放');
   out.push('', selfP ? '五、照片（我自己放）' : `五、照片（${S.photos.length ? '填了 ' + S.photos.length + ' 张的说明' : '没有填写说明，照片直接发'}）`);
-  if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）');
-  if (!selfP) S.photos.forEach((ph, i) => {
+  if (selfP) out.push('照片：我自己放（私密照片，请把换照片工具发给我）' + (S.photos.length ? `；下面 ${S.photos.length} 个位置的字请先帮我写好` : ''));
+  S.photos.forEach((ph, i) => {
     const parts = [ph.cap && `小字「${ph.cap}」`, L >= 1 && ph.back && `背面「${ph.back.replace(/\n/g, ' / ')}」`, L >= 2 && ph.backPhoto && `背面照片 ${ph.backPhoto}`, ph.voice && `语音 ${ph.voice}`].filter(Boolean);
     out.push(`  ${i + 1}. ${parts.join('，') || '（无）'}`);
   });
