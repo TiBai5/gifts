@@ -145,6 +145,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
     <section>
       <h2>③ 放照片 <span class="muted" id="count" style="font-weight:400"></span></h2>
       <p class="muted" style="margin:0 0 12px"><span class="planTag" id="planName"></span><span id="toName"></span> · <span id="planDesc"></span></p>
+      <button class="btn" id="goPass" type="button" style="width:100%;margin:0 0 12px">🔑 只想换口令 / 改提示？点这里直接过去</button>
       <details class="notes" open>
         <summary>放照片前看一下 👀</summary>
         <ul>
@@ -178,14 +179,18 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <button class="btn ghost" id="tuneReset" type="button" style="width:100%;margin-top:10px">恢复成原来的样式</button>
     </section>
     <section>
-      <h2>⑦ 口令</h2>
-      <p class="muted" style="margin-top:0">建议换一个<b>只有你和 ta 知道</b>的新口令，这样卖家也打不开。不换就留空，用原来的口令。</p>
-      <input id="newPass" type="text" placeholder="新口令（不换就留空）" autocomplete="off">
+      <h2 id="passSec">⑦ 口令</h2>
+      <p class="muted" style="margin-top:0">建议换一个<b>只有你和 ta 知道</b>的新口令，这样卖家也打不开。中文、数字、字母都可以。不换就留空，用原来的口令。</p>
+      <span class="lb">新口令</span>
+      <input id="newPass" type="text" placeholder="不换就留空" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <div id="newPassMore" class="hidden">
-        <input id="newPass2" type="text" placeholder="再输一次新口令" autocomplete="off" style="margin-top:8px">
-        <input id="newHint" type="text" placeholder="给 ta 的提示，比如：我们在一起的那天（8 位数字）" autocomplete="off" style="margin-top:8px" maxlength="40">
+        <span class="lb" style="margin-top:8px">再输一次新口令</span>
+        <input id="newPass2" type="text" placeholder="和上面一样" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <label class="check"><input type="checkbox" id="remember"><span class="warn">我已经记牢新口令。忘了的话谁都打不开，卖家也解不开。</span></label>
       </div>
+      <div class="err" id="newPassErr"></div>
+      <span class="lb" style="margin-top:8px">给 ta 的提示（输口令时会看到。换了口令记得把提示也改掉；只改提示也行）</span>
+      <input id="newHint" type="text" placeholder="比如：我们在一起的那天（8 位数字）" autocomplete="off" maxlength="40">
     </section>
     <section>
       <h2>⑧ 生成</h2>
@@ -216,6 +221,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=60a913c7"></script>
+<script type="module" src="swap.js?v=5b88d6e8"></script>
 </body>
 </html>
