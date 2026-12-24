@@ -60,6 +60,7 @@ textarea { resize: vertical; }
 .bimg.empty { display: grid; place-items: center; border: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
 .voice { margin-top: 10px; display: grid; gap: 6px; }
 .voice audio { width: 100%; height: 36px; }
+.vtext { margin: 4px 0 0; font-size: 13px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .vbtns { display: flex; gap: 6px; flex-wrap: wrap; }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(11,7,16,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
 .bar .wrap { display: flex; flex-direction: column; gap: 6px; }
@@ -113,7 +114,9 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       <h2>怎么用</h2>
       <ol>
         <li>打开礼物，输入口令</li>
-        <li>换照片、写照片下面的小字（心意款还能写背面的话，珍藏款还能放背面照片、配语音），还能自己写信</li>
+        <li>换照片、写照片下面的小字（心意款还能写背面的话，珍藏款还能放背面照片）</li>
+        <li>按你的款式放语音：直接录，或者上传录好的</li>
+        <li>还能自己写信</li>
         <li>建议换一个新口令，只有你和 ta 知道</li>
         <li>点「生成新礼物」：发文件的，直接得到新文件发给 ta；发链接的，得到一个更新包发给卖家，<b>链接不变</b></li>
       </ol>
@@ -150,26 +153,32 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
           <li><b>顺序</b>：用 ↑ ↓ 调整，照片的字、背面、语音会跟着照片一起走。</li>
           <li><b>选原图</b>：从相册选就行，不用自己压缩，这里会自动处理。截图也可以；竖图横图都行，挂在树上保持原比例。</li>
           <li><b>张数</b>：按套餐算，到上限就加不了了。照片越多，生成的文件越大。</li>
-          <li><b>照片只在你手机上处理</b>，不会上传；生成的文件用口令加密，卖家也看不到。</li>
+          <li><b>语音</b>：每段最长录 60 秒，用微信打开录不了的话，换手机自带的浏览器打开，或者先录好再点「上传录音」。</li>
+          <li><b>照片和语音只在你手机上处理</b>，不会上传；生成的文件用口令加密，卖家也看不到。</li>
           <li>没弄完想先停下：这个页面<b>不会自动保存</b>，关掉就要重来，建议一次弄完再点「生成新礼物」。</li>
         </ul>
       </details>
       <div id="list"></div>
     </section>
     <section>
-      <h2>④ 写信 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
+      <h2>④ 语音 <span class="muted" id="voiceCount" style="font-weight:400"></span></h2>
+      <p class="muted" id="voiceTip" style="margin:0 0 10px"></p>
+      <div id="voiceBox"></div>
+    </section>
+    <section>
+      <h2>⑤ 写信 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
       <p class="muted" style="margin:0 0 4px">拆开礼物后会弹出这封信，字一个一个写出来。ta 之后也能在底部「信」里随时再看。</p>
       <div id="letterBox"></div>
     </section>
     <section>
-      <h2>⑤ 样式 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
+      <h2>⑥ 样式 <span class="muted" style="font-weight:400">（可选，不改就保持原样）</span></h2>
       <p class="muted" style="margin:0 0 10px">手势、特效、树的高矮胖瘦和装饰，都可以按你的喜好调。</p>
       <div class="tabs" id="tuneTabs"></div>
       <div id="tuneBody"></div>
       <button class="btn ghost" id="tuneReset" type="button" style="width:100%;margin-top:10px">恢复成原来的样式</button>
     </section>
     <section>
-      <h2>⑥ 口令</h2>
+      <h2>⑦ 口令</h2>
       <p class="muted" style="margin-top:0">建议换一个<b>只有你和 ta 知道</b>的新口令，这样卖家也打不开。不换就留空，用原来的口令。</p>
       <input id="newPass" type="text" placeholder="新口令（不换就留空）" autocomplete="off">
       <div id="newPassMore" class="hidden">
@@ -179,7 +188,7 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
       </div>
     </section>
     <section>
-      <h2>⑦ 生成</h2>
+      <h2>⑧ 生成</h2>
       <p class="muted" id="outTip" style="margin:0"></p>
     </section>
   </div>
@@ -207,6 +216,6 @@ ol { margin: 6px 0 0; padding-left: 20px; color: #d9cbb8; font-size: 13px; }
 new MutationObserver(() => document.getElementById('bar').classList.toggle('hidden', document.getElementById('s-edit').classList.contains('hidden')))
   .observe(document.getElementById('s-edit'), { attributes: true, attributeFilter: ['class'] });
 </script>
-<script type="module" src="swap.js?v=1a3925b5"></script>
+<script type="module" src="swap.js?v=2ad98c32"></script>
 </body>
 </html>
